@@ -28,6 +28,8 @@
   <nav class="tabs"><div class="wrap">
     <span class="tab-ind"></span>
     <a href="#ramen" data-target="sec-ramen">RAMEN</a>
+    <a href="#indomie" data-target="sec-indomie">INDOMIE</a>
+    <a href="#snack" data-target="sec-snack">SNACK</a>
     <a href="#nasi" data-target="sec-nasi">NASI</a>
     <a href="#minum" data-target="sec-minum">MINUM</a>
   </div></nav>
@@ -45,6 +47,12 @@
 
     <h2 class="heading" id="sec-ramen">RAMEN</h2>
     <div id="list-ramen" class="menu-grid"></div>
+
+    <h2 class="heading" id="sec-indomie">INDOMIE</h2>
+    <div id="list-indomie" class="menu-grid"></div>
+
+    <h2 class="heading" id="sec-snack">SNACK</h2>
+    <div id="list-snack" class="menu-grid"></div>
 
     <h2 class="heading" id="sec-nasi">NASI</h2>
     <div id="list-nasi" class="menu-grid"></div>
@@ -113,6 +121,7 @@
     <aside class="order-right">
       <section class="o-sum">
         <h3 class="o-title">Ringkasan Pembayaran</h3>
+        <div id="sum-lines" class="sum-lines"></div>
         <div class="sum-row">
           <span>Subtotal (<span id="sum-count">0</span> item)</span>
           <strong id="sum-total">Rp 0</strong>

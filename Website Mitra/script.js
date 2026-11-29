@@ -1,5 +1,5 @@
 /* ================= CONFIG ================= */
-const WA_NUMBER = '6281911150529'; // GANTI: nomor WhatsApp tujuan (format 62xxx, tanpa + / 0 di depan)
+const WA_NUMBER = '6283872555646'; // GANTI: nomor WhatsApp tujuan (format 62xxx, tanpa + / 0 di depan)
 
 /* Data menu — ganti foto di folder assets/ */
 const MENU = [
@@ -22,26 +22,70 @@ const MENU = [
     desc:'Kuah pedas gurih dengan lelehan keju mozzarella yang creamy dan menggoda.' },
 
     // ================= DRY RAMEN =================
-  { id:'dry-classic-reg',  cat:'ramen', rec:false, name:'Papas Classic Dry Ramen (Reguler)',     price:15000, img:'Assets/papas Classic Ramen.webp',
+  { id:'dry-classic-reg',  cat:'ramen', rec:false, name:'Papas Classic Dry Ramen',     price:15000, img:'Assets/papas Classic Ramen.webp',
     desc:'Dry ramen asin gurih perpaduan rasa ayam dan katsuobushi. (Gratis Es Teh Tawar)' },
-  { id:'dry-classic-spc',  cat:'ramen', rec:false, name:'Papas Classic Dry Ramen (Spesial)',     price:25000, img:'Assets/papas Classic Ramen.webp',
-    desc:'Dry ramen asin gurih perpaduan rasa ayam dan katsuobushi porsi spesial lengkap dengan topping. (Gratis Es Teh Tawar)' },
-  { id:'dry-miso-reg',     cat:'ramen', rec:false, name:'Papas Butter Miso Ramen (Reguler)',     price:20000, img:'Assets/Papas Butter Miso Ramen.webp',
+  { id:'dry-miso-reg',     cat:'ramen', rec:false, name:'Papas Butter Miso Ramen',     price:20000, img:'Assets/Papas Butter Miso Ramen.webp',
     desc:'Dry ramen asin gurih dengan aroma butter miso yang khas. (Gratis Es Teh Tawar)' },
-  { id:'dry-miso-spc',     cat:'ramen', rec:false, name:'Papas Butter Miso Ramen (Spesial)',     price:30000, img:'Assets/Papas Butter Miso Ramen.webp',
-    desc:'Dry ramen asin gurih dengan aroma butter miso khas porsi spesial lengkap dengan topping. (Gratis Es Teh Tawar)' },
-  { id:'dry-redhot-reg',   cat:'ramen', rec:false, name:'Red Hot Chilli Pepper Ramen (Reguler)', price:20000, img:'Assets/Red Hot Chilli Pepper Ramen.webp',
+  { id:'dry-redhot-reg',   cat:'ramen', rec:false, name:'Red Hot Chilli Pepper Ramen', price:20000, img:'Assets/Red Hot Chilli Pepper Ramen.webp',
     desc:'Dry ramen dengan chilli oil pedas gurih berpadu sentuhan Sichuan style. (Gratis Es Teh Tawar)' },
-  { id:'dry-redhot-spc',   cat:'ramen', rec:false, name:'Red Hot Chilli Pepper Ramen (Spesial)', price:30000, img:'Assets/Red Hot Chilli Pepper Ramen.webp',
-    desc:'Dry ramen chilli oil pedas gurih Sichuan style porsi spesial lengkap dengan topping. (Gratis Es Teh Tawar)' },
-  { id:'dry-matah-reg',    cat:'ramen', rec:false, name:'Matah Olio Ramen (Reguler)',            price:25000, img:'Assets/Matah Olio Ramen.webp',
+  { id:'dry-matah-reg',    cat:'ramen', rec:false, name:'Matah Olio Ramen',            price:25000, img:'Assets/Matah Olio Ramen.webp',
     desc:'Dry ramen sambal matah segar dengan sentuhan bumbu aglio olio. (Gratis Es Teh Tawar)' },
-  { id:'dry-matah-spc',    cat:'ramen', rec:false, name:'Matah Olio Ramen (Spesial)',            price:35000, img:'Assets/Matah Olio Ramen.webp',
-    desc:'Dry ramen sambal matah segar dan aglio olio porsi spesial lengkap dengan topping. (Gratis Es Teh Tawar)' },
-  { id:'dry-chizu-reg',    cat:'ramen', rec:false, name:'Chizu Hit N Hot (Reguler)',             price:25000, img:'Assets/Chizu Hit N Hot.webp',
+  { id:'dry-chizu-reg',    cat:'ramen', rec:false, name:'Chizu Hit N Hot',             price:25000, img:'Assets/Chizu Hit N Hot.webp',
     desc:'Dry ramen pedas gurih berbalut saus keju yang creamy dan ngeju. (Gratis Es Teh Tawar)' },
-  { id:'dry-chizu-spc',    cat:'ramen', rec:false, name:'Chizu Hit N Hot (Spesial)',             price:35000, img:'Assets/Chizu Hit N Hot.webp',
-    desc:'Dry ramen pedas gurih saus keju creamy porsi spesial lengkap dengan topping. (Gratis Es Teh Tawar)' },
+
+  // ================= INDOMIE =================
+  { id:'indo-bus', cat:'indomie', rec:false, name:'Indomie Bus/Gor', price:8000, img:'Assets/Indomie Rebus.png',
+    desc:'Indomie rebus atau goreng, 1 bungkus.' },
+  { id:'indo-bus-dobel', cat:'indomie', rec:false, name:'Indomie Bus/Gor (Dobel)', price:15000, img:'Assets/Indomie Goreng.png',
+    desc:'Indomie rebus atau goreng, 2 bungkus.' },
+  { id:'indo-telor', cat:'indomie', rec:false, name:'Indomie Telor', price:12000, img:'Assets/Indomie+Telor.png',
+    desc:'Indomie rebus atau goreng plus telur.' },
+  { id:'indo-miegornastel', cat:'indomie', rec:false, name:'Miegornastel', price:15000, img:'Assets/Indomie Goreng+Nasi+Telor.png',
+    desc:'Indomie goreng, nasi putih, dan telur.' },
+  { id:'indo-magelangan', cat:'indomie', rec:false, name:'Magelangan Godog', price:15000, img:'Assets/Mie Godog.jpeg',
+    desc:'Nasi dan mie godog berkuah kental, telur, sawi, tomat.' },
+  { id:'indo-tektek-ayam', cat:'indomie', rec:false, name:'Mie Tektek (Ayam)', price:15000, img:'Assets/Mie Tektek.jpeg',
+    desc:'Indomie goreng tektek, telur, kol, sawi, suwiran ayam.' },
+  { id:'indo-tektek-sapi', cat:'indomie', rec:false, name:'Mie Tektek (Sapi)', price:15000, img:'Assets/Mie Tektek.jpeg',
+    desc:'Indomie goreng tektek, telur, kol, sawi, irisan sapi.' },
+  { id:'indo-get', cat:'indomie', rec:false, name:'Mie Get Cirebon', price:15000, img:'Assets/Mie Get Cirebon.jpeg',
+    desc:'Indomie kuah kental ala Cirebon, bakso, sawi.' },
+  { id:'indo-banglades', cat:'indomie', rec:false, name:'Mie Banglades', price:15000, img:'Assets/Mie Bangladesh.jpeg',
+    desc:'Indomie kuah pedas, telur setengah matang, keju leleh.' },
+  { id:'indo-geprek', cat:'indomie', rec:false, name:'Mie Geprek', price:18000, img:'Assets/Mie Geprek.jpeg',
+    desc:'Indomie dengan ayam geprek sambal pedas.' },
+  { id:'indo-katsu', cat:'indomie', rec:false, name:'Mie Katsu', price:18000, img:'Assets/Mie Katsu.jpeg',
+    desc:'Indomie dengan ayam katsu renyah.' },
+
+  // ================= SNACK =================
+  { id:'snack-jamur', cat:'snack', rec:false, name:'Jamur Crispy', price:7000, img:'Assets/Jamur Crispy.jpg.jpeg',
+    desc:'Jamur tiram goreng tepung, saus sambal.' },
+  { id:'snack-enoki', cat:'snack', rec:false, name:'Enoki Crispy', price:10000, img:'Assets/Enoki Crispy.jpg.jpeg',
+    desc:'Jamur enoki goreng tepung garing, saus sambal.' },
+  { id:'snack-fries', cat:'snack', rec:false, name:'French Fries', price:8000, img:'Assets/French Fries.jpg.jpeg',
+    desc:'Kentang goreng renyah, saus sambal.' },
+  { id:'snack-fries-mayo', cat:'snack', rec:false, name:'French Fries Saos Mayo', price:10000, img:'Assets/French Fries Saos keju atau mayo.jpg.jpeg',
+    desc:'Kentang goreng renyah dengan saus mayo.' },
+  { id:'snack-fries-keju', cat:'snack', rec:false, name:'French Fries Saos Keju', price:12000, img:'Assets/French Fries Saos keju atau mayo.jpg.jpeg',
+    desc:'Kentang goreng renyah dengan saus keju.' },
+  { id:'snack-potato-plater', cat:'snack', rec:false, name:'Mix Potato Plater', price:25000, img:'Assets/Mix Potato Plater.jpg.jpeg',
+    desc:'French fries, waffle fries, dan curly fries, saus sambal dan mayo.' },
+  { id:'snack-sosis-bakso', cat:'snack', rec:false, name:'Sosis/Bakso Bakar', price:12000, img:'Assets/Sosis-Baso Bakar.jpg.jpeg',
+    desc:'Sosis atau bakso bakar saus manis pedas.' },
+  { id:'snack-karage-katsu', cat:'snack', rec:false, name:'Karage/Katsu', price:12000, img:'Assets/Karage atau Katsu.jpg.jpeg',
+    desc:'Ayam goreng tepung karage atau katsu, selada, mayo.' },
+  { id:'snack-edamame', cat:'snack', rec:false, name:'Edamame', price:12000, img:'Assets/Edamame.jpg.jpeg',
+    desc:'Kacang edamame rebus, taburan garam.' },
+  { id:'snack-korokke', cat:'snack', rec:false, name:'Korokke', price:15000, img:'Assets/Korokke.jpg.jpeg',
+    desc:'Kroket kentang dan daging, tepung panko, saus sambal.' },
+  { id:'snack-ebi-furai', cat:'snack', rec:false, name:'Ebi Furai', price:15000, img:'Assets/Ebi Furai.jpg.jpeg',
+    desc:'Udang goreng tepung panko, kol iris, saus mayo.' },
+  { id:'snack-yakitori', cat:'snack', rec:false, name:'Chikin Yakitori', price:15000, img:'Assets/Chiken Yakitori.jpg.jpeg',
+    desc:'Sate ayam bakar saus yakitori manis gurih.' },
+  { id:'snack-gyoza', cat:'snack', rec:false, name:'Gyoza/Dimsum', price:15000, img:'Assets/Gyoza atau Dinsum.jpg.jpeg',
+    desc:'Pangsit isi daging dan sayuran, saus cocol.' },
+  { id:'snack-okonomiyaki', cat:'snack', rec:false, name:'Okonomiyaki', price:15000, img:'Assets/Okonomiyaki.jpg.jpeg',
+    desc:'Pancake kol berlapis saus okonomi, mayo, dan katsuobushi.' },
 
   // ================= NASI: CHICKEN RICE BOWL =================
   { id:'nasi-tori-gyudon',      cat:'nasi', rec:false, name:'Tori Gyudon',                 price:15000, img:'Assets/Tori Gyudon.webp',
@@ -124,10 +168,10 @@ const MENU = [
     desc:'Racikan kopi pilihan berpadu dengan susu kental manis yang gurih dan creamy.' },
   { id:'minum-goodday-friz',cat:'minum', rec:false, name:'Good Day Freeze',            price:8000, img:'Assets/Good Day Freeze.jpg.jpeg',
     desc:'Kopi dingin dengan sensasi segar dan rasa manis mocca yang nikmat.' },
-  { id:'minum-robusta',     cat:'minum', rec:false, name:'Robusta Black',              price:10000, img:'Assets/Arabica Black.jpg.jpeg',
-    desc:'Seduhan biji kopi Robusta pilihan dengan karakter bold, pekat, dan aroma kuat.' },
-  { id:'minum-arabica',     cat:'minum', rec:false, name:'Arabica Black',              price:10000, img:'Assets/Arabica Black.jpg.jpeg',
-    desc:'Seduhan biji kopi Arabica pilihan dengan cita rasa halus dan sedikit sentuhan asam segar.' },
+  { id:'minum-Klotok Robusta Gold',cat:'minum', rec:false, name:'Klotok Robusta Gold', price:10000, img:'Assets/Arabica Black.jpg.jpeg',
+    desc:'Seduhan biji kopi Robusta pilihan dengan karakter bold, pekat, dan aroma kuat.'},
+  { id:'minum-Klotok Arabica Golddan',     cat:'minum', rec:false, name:'Klotok Arabica Golddan',price:10000, img:'Assets/Arabica Black.jpg.jpeg',
+    desc:'Seduhan biji kopi Arabica pilihan dengan karakter lembut, wangi, dan rasa manis alami.'},
   { id:'minum-kopi-jahe',   cat:'minum', rec:false, name:'Kopi Jahe',                  price:8000, img:'Assets/Kopi Jahe.jpg.jpeg',
     desc:'Perpaduan kopi hitam dan jahe hangat yang menenangkan tenggorokan.' },
   { id:'minum-beng2',       cat:'minum', rec:false, name:'Beng-Beng Drink',            price:8000, img:'Assets/Beng-Beng Drink.jpg.jpeg',
@@ -159,13 +203,31 @@ const MENU = [
 ];
 
 /* ================= STATE ================= */
-const cart = {}; // { id: qty }
+const cart = {}; // { key: qty }  key = id, atau id|topping untuk menu ramen
+const TOPPINGS = {
+  ayam:   { label:'Ayam',           add:0 },
+  smoked: { label:'Smoked Chicken', add:10000 },
+  sapi:   { label:'Sapi',           add:10000 },
+};
+const DEFAULT_TOP = 'ayam';
 const $ = (s, el=document) => el.querySelector(s);
 const rp  = n => 'Rp. ' + n.toLocaleString('id-ID');
 const rp2 = n => 'Rp ' + n.toLocaleString('id-ID');
-const byId = id => MENU.find(m => m.id === id);
+const baseId = k => k.split('|')[0];
+const topOf = k => k.split('|')[1];
+const byId = k => MENU.find(m => m.id === baseId(k));
+const hasTop = m => m.cat === 'ramen';
+const unitPrice = k => byId(k).price + (TOPPINGS[topOf(k)] ? TOPPINGS[topOf(k)].add : 0);
+const lineName = k => byId(k).name + (topOf(k) ? ' (' + TOPPINGS[topOf(k)].label + ')' : '');
+const qtyOf = id => Object.entries(cart).reduce((s,[k,q]) => baseId(k) === id ? s + q : s, 0);
+function resolveKey(k, delta){
+  if (k.includes('|') || !hasTop(byId(k))) return k;
+  if (delta > 0) return k + '|' + DEFAULT_TOP;
+  const keys = Object.keys(cart).filter(x => baseId(x) === k);
+  return keys.includes(k + '|' + DEFAULT_TOP) ? k + '|' + DEFAULT_TOP : keys[keys.length - 1];
+}
 const totalQty = () => Object.values(cart).reduce((a,b)=>a+b, 0);
-const totalPrice = () => Object.entries(cart).reduce((s,[id,q]) => s + byId(id).price*q, 0);
+const totalPrice = () => Object.entries(cart).reduce((s,[id,q]) => s + unitPrice(id)*q, 0);
 
 /* gambar: kalau file belum ada, tampilkan placeholder */
 function imgTag(src, alt, cls=''){
@@ -182,7 +244,7 @@ function renderMenu(){
       <button class="btn-tambah" data-add="${m.id}">Tambah</button>
     </article>`).join('');
 
-  ['ramen','nasi','minum'].forEach(cat => {
+  ['ramen','indomie','snack','nasi','minum'].forEach(cat => {
     $('#list-'+cat).innerHTML = MENU.filter(m=>m.cat===cat).map(m => `
       <article class="menu-card">
         ${imgTag(m.img, m.name)}
@@ -191,7 +253,7 @@ function renderMenu(){
           <span class="price">${rp(m.price)}</span>
           <div class="qty-plain">
             <button data-dec="${m.id}" aria-label="Kurangi">−</button>
-            <span id="q-${m.id}">${cart[m.id]||0}</span>
+            <span id="q-${m.id}">${qtyOf(m.id)}</span>
             <button data-inc="${m.id}" aria-label="Tambah">+</button>
           </div>
         </div>
@@ -201,24 +263,28 @@ function renderMenu(){
 
 /* ================= RENDER ORDER ================= */
 const ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-function renderOrder(){
-  const ids = Object.keys(cart).filter(id => cart[id] > 0);
-  $('#order-items').innerHTML = ids.length ? ids.map(id => {
-    const m = byId(id), q = cart[id];
-    return `
-    <article class="o-row" data-id="${id}">
+function rowHTML(id){
+  const m = byId(id), q = cart[id], t = topOf(id);
+  const tops = t ? `<div class="o-tops">${Object.entries(TOPPINGS).map(([k,v]) =>
+    `<button class="o-top${k === t ? ' on' : ''}" data-key="${id}" data-top="${k}">${v.label}${v.add ? ' +' + (v.add/1000) + 'rb' : ''}</button>`).join('')}<small class="o-split">Ketuk topping lain untuk ganti 1 porsi</small><small>*tergantung ketersediaan</small></div>` : '';
+  return `
+    <article class="o-row${t ? ' has-top' : ''}${q > 1 ? ' multi' : ''}" data-id="${id}">
       ${imgTag(m.img, m.name, 'o-img')}
-      <div class="o-main"><h4>${m.name}</h4><span class="o-unit">${rp(m.price)}</span></div>
+      <div class="o-main"><h4>${m.name}</h4><span class="o-unit">${rp(unitPrice(id))}</span></div>
       <div class="o-side">
-        <strong class="o-line">${rp2(m.price * q)}</strong>
+        <strong class="o-line">${rp2(unitPrice(id) * q)}</strong>
         <div class="o-step">
           <button class="o-minus" data-dec="${id}" aria-label="Kurangi">${q === 1 ? ICON_TRASH : '−'}</button>
           <span class="o-qty">${q}</span>
           <button data-inc="${id}" aria-label="Tambah">+</button>
         </div>
       </div>
+      ${tops}
     </article>`;
-  }).join('') : '<div class="o-empty"><p>Belum ada pesanan.</p><button data-nav="menu">Lihat menu</button></div>';
+}
+function renderOrder(){
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+  $('#order-items').innerHTML = ids.length ? ids.map(rowHTML).join('') : '<div class="o-empty"><p>Belum ada pesanan.</p><button data-nav="menu">Lihat menu</button></div>';
 }
 /* update baris di tempat (tanpa render ulang) supaya animasinya tetap halus */
 function syncOrder(id, next){
@@ -226,8 +292,9 @@ function syncOrder(id, next){
   if (row && next > 0){
     const qEl = row.querySelector('.o-qty');
     qEl.textContent = next; pop(qEl);
-    row.querySelector('.o-line').textContent = rp2(byId(id).price * next);
+    row.querySelector('.o-line').textContent = rp2(unitPrice(id) * next);
     row.querySelector('.o-minus').innerHTML = next === 1 ? ICON_TRASH : '−';
+    row.classList.toggle('multi', next > 1);
     return;
   }
   renderOrder();
@@ -237,10 +304,18 @@ function removeFromOrder(id){
   if (row && row.classList.contains('leaving')) return;
   if (row) row.classList.add('leaving');
   setTimeout(() => change(id, -1), 260);
-  snack(byId(id).name + ' dihapus', 'Urungkan', () => change(id, 1));
+  snack(lineName(id) + ' dihapus', 'Urungkan', () => change(id, 1));
 }
 
+function renderSummary(){
+  $('#sum-lines').innerHTML = Object.keys(cart).filter(k => cart[k] > 0).map(k => {
+    const t = TOPPINGS[topOf(k)], q = cart[k];
+    const note = t && t.add ? ` · termasuk ${t.label} +${rp2(t.add)}` : '';
+    return `<div class="sum-line"><span>${lineName(k)}<small>${q} × ${rp2(unitPrice(k))}${note}</small></span><strong>${rp2(unitPrice(k) * q)}</strong></div>`;
+  }).join('');
+}
 function updateTotals(){
+  renderSummary();
   const q = totalQty(), t = totalPrice();
   $('#bar-count').textContent = q;
   tweenText($('#bar-total'), t, rp);
@@ -250,18 +325,19 @@ function updateTotals(){
   $('#sum-total').textContent = rp2(t);
   tweenText($('#wa-total'), t, rp2);
   $('#btn-wa').disabled = q === 0;
-  MENU.forEach(m => { const el = $('#q-'+m.id); if (el) el.textContent = cart[m.id]||0; });
+  MENU.forEach(m => { const el = $('#q-'+m.id); if (el) el.textContent = qtyOf(m.id); });
 }
 
 /* ================= CART ACTIONS ================= */
 function change(id, delta){
+  id = resolveKey(id, delta); if (!id) return;
   const was = $('#cartbar').classList.contains('show');
   const next = Math.max(0, (cart[id]||0) + delta);
   if (next === 0) delete cart[id]; else cart[id] = next;
   updateTotals();
-  pop($('#bar-count')); const q = $('#q-'+id); if (q) pop(q);
+  pop($('#bar-count')); const q = $('#q-'+baseId(id)); if (q) pop(q);
   if (was) pop($('#btn-pesan'), 'bump');
-  if (totalQty()) chip((delta > 0 ? '+1 ' : '−1 ') + byId(id).name);
+  if (totalQty()) chip((delta > 0 ? '+1 ' : '−1 ') + lineName(id));
   if (!$('#page-order').hidden) syncOrder(id, next);
 }
 function pop(el, cls='pop'){ if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
@@ -283,8 +359,60 @@ function tweenText(el, to, fmt){
   el._r = requestAnimationFrame(step);
 }
 
+function setTopping(key, top){
+  if (topOf(key) === top || !cart[key]) return;
+  const nk = baseId(key) + '|' + top, oldUnit = unitPrice(key), q = cart[key];
+  const row = document.querySelector(`.o-row[data-id="${key}"]`);
+  if (q > 1){                      // banyak porsi -> pindahkan 1 porsi saja ke topping ini
+    cart[key] -= 1;
+    const had = nk in cart;
+    if (had) cart[nk] += 1;
+    else {
+      const entries = [];
+      Object.entries(cart).forEach(([k, v]) => { entries.push([k, v]); if (k === key) entries.push([nk, 1]); });
+      Object.keys(cart).forEach(k => delete cart[k]);
+      entries.forEach(([k, v]) => cart[k] = v);
+    }
+    updateTotals();
+    if (!row) return renderOrder();
+    syncOrder(key, cart[key]);
+    if (had) syncOrder(nk, cart[nk]);
+    else {
+      row.insertAdjacentHTML('afterend', rowHTML(nk));
+      row.nextElementSibling.classList.add('entering');
+    }
+    return;
+  }
+  const merge = nk in cart;
+  if (merge){                      // topping tujuan sudah ada di baris lain -> gabung
+    cart[nk] += q; delete cart[key];
+  } else {                         // ganti kunci tapi posisi urutan TETAP
+    const entries = Object.entries(cart).map(([k, v]) => k === key ? [nk, v] : [k, v]);
+    Object.keys(cart).forEach(k => delete cart[k]);
+    entries.forEach(([k, v]) => cart[k] = v);
+  }
+  updateTotals();
+  if (!row) return renderOrder();
+  if (merge){
+    row.classList.add('leaving');
+    setTimeout(() => row.remove(), 260);
+    syncOrder(nk, cart[nk]);
+    return;
+  }
+  row.dataset.id = nk;
+  row.querySelectorAll('[data-key]').forEach(b => b.dataset.key = nk);
+  row.querySelectorAll('[data-inc]').forEach(b => b.dataset.inc = nk);
+  row.querySelectorAll('[data-dec]').forEach(b => b.dataset.dec = nk);
+  row.querySelectorAll('.o-top').forEach(b => b.classList.toggle('on', b.dataset.top === top));
+  const u = row.querySelector('.o-unit'), l = row.querySelector('.o-line');
+  u._v = oldUnit;     tweenText(u, unitPrice(nk), rp);
+  l._v = oldUnit * q; tweenText(l, unitPrice(nk) * q, rp2);
+  pop(l);
+}
 document.addEventListener('click', e => {
   if (e.target.closest('[data-nav]')) return goMenu();
+  const tp = e.target.closest('[data-top]');
+  if (tp) return setTopping(tp.dataset.key, tp.dataset.top);
   const t = e.target.closest('[data-add],[data-inc],[data-dec]');
   if (!t) return;
   if (t.dataset.add){
@@ -331,7 +459,7 @@ $('.tabs').addEventListener('click', e => {
   lockTab(); setTab(a.dataset.target);
   scrollToSection(a.dataset.target);
 });
-const secs = ['sec-ramen','sec-nasi','sec-minum'];
+const secs = ['sec-ramen','sec-indomie','sec-snack','sec-nasi','sec-minum'];
 const tabEls = [...document.querySelectorAll('.tabs a')], ind = $('.tab-ind');
 let curTab = '';
 let tabLocked = false, lockT = 0;
@@ -370,10 +498,10 @@ $('#btn-wa').addEventListener('click', () => {
     return;
   }
   const catatan = $('#catatan').value.trim();
-  const lines = Object.entries(cart).map(([id,q]) => `- ${byId(id).name} x${q} = ${rp2(byId(id).price*q)}`);
+  const lines = Object.entries(cart).map(([id,q]) => `- ${lineName(id)} x${q} = ${rp2(unitPrice(id)*q)}`);
   const msg = [
     `Halo Beh!, saya mau pesan:`, '',
-    `Nama: ${nama}`, '', ...lines, '',
+    `Atas Nama: ${nama}`, '', ...lines, '',
     `Total (${totalQty()} item): ${rp2(totalPrice())}`,
     catatan ? `\nCatatan: ${catatan}` : ''
   ].join('\n');
@@ -459,9 +587,13 @@ trimLogo($('#logo'));
 
 /* ================= CAROUSEL PROMO ================= */
 const PROMOS = [
-  { tag:'Menu Baru', title:'Kari Ramen Hokkaido', sub:'Kuah kari kental, kaya rempah. Hangat sampai tetes terakhir.', img:'Assets/Kari Ramen.webp', c1:'#b91c1c', c2:'#6f0f0f', target:'sec-ramen' },
-  { tag:'Favorit',   title:'Shio Ramen Ringan & Gurih', sub:'Kuah kaldu garam yang bening dan menyegarkan.', img:'Assets/Shio Ramen.webp', c1:'#0b5d3b', c2:'#073b26', target:'sec-ramen' },
-  { tag:'Hemat',     title:'Paket Nasi + Minum', sub:'Kenyang tanpa bikin dompet tipis.', img:'Assets/Nasi Goreng Telor Jepang.webp', c1:'#d9631e', c2:'#9a3d0a', target:'sec-nasi' },
+  // --- promo utama (tampil paling depan, tanpa tombol karena info saja) ---
+  { tag:'Khusus Dine In', title:'Free Refill Sepuasnya', sub:'Es Teh Tawar / Air Putih Dingin, semua menu.', img:'Assets/Es Teh Tawar.jpg.jpeg', c1:'#0b5d3b', c2:'#073b26' },
+  // --- perwakilan tiap kategori ---
+  { tag:'Ramen', title:'Kari Ramen', sub:'Kuah kari kental kaya rempah.', img:'Assets/Kari Ramen.webp', c1:'#b91c1c', c2:'#6f0f0f', target:'sec-ramen' },
+  { tag:'Indomie', title:'Mie Banglades', sub:'Kuah pedas, telur, keju leleh.', img:'Assets/Mie Bangladesh.jpeg', c1:'#c2410c', c2:'#7c2d12', target:'sec-indomie' },
+  { tag:'Snack', title:'Mix Potato Plater', sub:'Tiga jenis kentang, pas sharing.', img:'Assets/Mix Potato Plater.jpg.jpeg', c1:'#a16207', c2:'#713f12', target:'sec-snack' },
+  { tag:'Nasi', title:'Karage Salted Egg', sub:'Karage saus telur asin creamy.', img:'Assets/Karage Salted Egg.webp', c1:'#d9631e', c2:'#9a3d0a', target:'sec-nasi' },
 ];
 
 function initPromo(){
@@ -473,7 +605,7 @@ function initPromo(){
       <div class="slide-txt">
         <span class="slide-tag">${p.tag}</span>
         <h3>${p.title}</h3><p>${p.sub}</p>
-        <button class="slide-cta" data-goto="${p.target}"${clone ? ' tabindex="-1"' : ''}>Pesan sekarang</button>
+        ${p.target ? `<button class="slide-cta" data-goto="${p.target}"${clone ? ' tabindex="-1"' : ''}>Pesan sekarang</button>` : ''}
       </div>
     </article>`;
   // 3 set slide: [klon][asli][klon]. Saat diam, posisi selalu di-set asli (teleport tak terlihat)
