@@ -40,7 +40,7 @@ const MENU = [
     desc:'Indomie rebus atau goreng, 2 bungkus.' },
   { id:'indo-telor', cat:'indomie', rec:false, name:'Indomie Telor', price:12000, img:'Assets/Indomie+Telor.png',
     desc:'Indomie rebus atau goreng plus telur.' },
-  { id:'indo-miegornastel', cat:'indomie', rec:false, name:'Miegornastel', price:15000, img:'Assets/Indomie Goreng+Nasi+Telor.png',
+  { id:'indo-miegornastel', cat:'indomie', rec:false, name:'Miegornastel', price:15000, img:'Assets/Indomie Goreng-Nasi-Telor.png',
     desc:'Indomie goreng, nasi putih, dan telur.' },
   { id:'indo-magelangan', cat:'indomie', rec:false, name:'Magelangan Godog', price:15000, img:'Assets/Mie Godog.jpeg',
     desc:'Nasi dan mie godog berkuah kental, telur, sawi, tomat.' },
