@@ -13,7 +13,6 @@
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
-    <!-- GANTI: taruh logo di assets/logo.png -->
     <img id="logo" class="logo" src="Assets/Big Papas logo.png" alt="Big Papa's Kitchen">
     <div class="greet">
       <h1>Halo, Pelanggan!</h1>
@@ -23,7 +22,6 @@
 </header>
 <div class="hspace" aria-hidden="true"></div>
 
-<!-- ========== HALAMAN MENU ========== -->
 <div id="page-menu">
   <nav class="tabs"><div class="wrap">
     <span class="tab-ind"></span>
@@ -76,7 +74,6 @@
   </div>
 </div>
 
-<!-- ========== HALAMAN DAFTAR PESANAN ========== -->
 <div id="page-order" hidden>
   <div class="page-title"><div class="wrap title-row">
     <button id="btn-back" class="back-btn" aria-label="Kembali ke menu">
@@ -100,6 +97,17 @@
 
       <section class="o-sec">
         <h3 class="o-title">Data Pemesan</h3>
+        <div class="mode" id="mode" role="radiogroup" aria-label="Pilih Dine In atau Take Out" data-mode="dine">
+          <span class="mode-glider" aria-hidden="true"></span>
+          <button type="button" class="mode-opt on" role="radio" aria-checked="true" data-mode="dine" data-label="Dine In">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 4-3.5 7.5 0 1.6.9 2.5 2 2.5h1.5"/></svg>
+            <span class="mode-txt"><b>Dine In</b><small>Makan di tempat</small></span>
+          </button>
+          <button type="button" class="mode-opt" role="radio" aria-checked="false" data-mode="take" data-label="Take Out">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="mode-txt"><b>Take Out</b><small>Dibungkus bawa pulang</small></span>
+          </button>
+        </div>
         <div class="fl" id="fl-nama">
           <input id="nama" type="text" placeholder=" " autocomplete="name">
           <label for="nama">Nama pemesan</label>
