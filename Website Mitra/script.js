@@ -227,7 +227,7 @@ function imgTag(src, alt, cls = '') {
 
 function renderMenu() {
     $('#rec-list').innerHTML = MENU.filter(m => m.rec).map(m => `
-    <article class="rec-card">
+    <article class="rec-card" data-detail="${m.id}" tabindex="0" aria-label="Lihat detail ${m.name}">
       ${imgTag(m.img, m.name)}
       <h3>${m.name}</h3>
       <div class="price">${rp(m.price)}</div>
@@ -235,7 +235,7 @@ function renderMenu() {
     </article>`).join('');
     ['ramen', 'indomie', 'snack', 'nasi', 'minum'].forEach(cat => {
         $('#list-' + cat).innerHTML = MENU.filter(m => m.cat === cat).map(m => `
-      <article class="menu-card">
+      <article class="menu-card" data-detail="${m.id}" tabindex="0" aria-label="Lihat detail ${m.name}">
         ${imgTag(m.img, m.name)}
         <div><h3>${m.name}</h3><p>${m.desc}</p></div>
         <div class="menu-foot">
@@ -362,7 +362,7 @@ function change(id, delta) {
     }
 
     if (totalQty()) {
-        chip((delta > 0 ? '+1 ' : '−1 ') + lineName(id));
+        chip((delta > 0 ? '+' : '−') + Math.abs(delta) + ' ' + lineName(id));
     }
 
     if (!$('#page-order').hidden) {
@@ -558,7 +558,14 @@ function goMenu() {
     }
 }
 
-window.addEventListener('popstate', () => show(history.state && history.state.p === 'order' ? 'order' : 'menu'));
+window.addEventListener('popstate', () => {
+    if (detailState.open) {
+        closeDetail(true);
+        return;
+    }
+
+    show(history.state && history.state.p === 'order' ? 'order' : 'menu');
+});
 
 if (history.state && history.state.p) {
     history.replaceState(null, '');
@@ -731,6 +738,269 @@ $('#btn-wa').addEventListener('click', () => {
         catatan ? `\nCatatan: ${catatan}` : ''
     ].join('\n');
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+});
+
+const CAT_LABEL = { ramen: 'Ramen', indomie: 'Indomie', snack: 'Snack', nasi: 'Nasi', minum: 'Minum' };
+
+const CAT_TINT = {
+    ramen: ['#b91c1c', '#6f0f0f'],
+    indomie: ['#c2410c', '#7c2d12'],
+    snack: ['#a16207', '#713f12'],
+    nasi: ['#d9631e', '#9a3d0a'],
+    minum: ['#0b5d3b', '#073b26'],
+};
+
+const TAG_RULES = [
+    { label: 'Rekomendasi', cls: 'star', test: m => m.rec },
+    { label: 'Gratis Es Teh Tawar', cls: 'free', test: m => /gratis es teh/i.test(m.desc) },
+    { label: 'Pedas', cls: 'hot', test: m => /pedas|chilli|sichuan|hot rica|sambal|nendang/i.test(m.desc) },
+    { label: 'Creamy', cls: '', test: m => /creamy|mentai/i.test(m.desc) },
+    { label: 'Keju', cls: 'cheese', test: m => /keju|chizu|mozzarella/i.test(m.desc) },
+    { label: 'Berkuah', cls: '', test: m => m.cat === 'ramen' && !/^dry/i.test(m.desc) },
+    { label: 'Dry Ramen', cls: '', test: m => m.cat === 'ramen' && /^dry/i.test(m.desc) },
+    { label: 'Renyah', cls: '', test: m => /renyah/i.test(m.desc) },
+    { label: 'Daging Sapi', cls: '', test: m => /sapi|beef/i.test(m.desc) },
+    { label: 'Ayam', cls: '', test: m => /ayam|karage|katsu/i.test(m.desc) },
+    { label: 'Telur', cls: '', test: m => /telur/i.test(m.desc) },
+    { label: 'Dingin', cls: '', test: m => m.cat === 'minum' && /dingin|\bes\b/i.test(m.desc) },
+    { label: 'Hangat', cls: '', test: m => m.cat === 'minum' && /hangat/i.test(m.desc) },
+];
+
+const detailState = { id: null, top: DEFAULT_TOP, qty: 1, opener: null, open: false, closeT: 0 };
+const detailEl = $('#dt');
+const detailSheet = $('#dt-sheet');
+const detailBackdrop = $('#dt-backdrop');
+const detailHero = $('#dt-hero');
+const detailStage = $('#dt-stage');
+const detailScroll = $('#dt-scroll');
+const detailQty = $('#dt-qty');
+const detailSum = $('#dt-sum');
+const detailAdd = $('#dt-add');
+const isWide = () => matchMedia('(min-width:900px)').matches;
+
+const detailKey = () => {
+    const m = byId(detailState.id);
+    return hasTop(m) ? m.id + '|' + detailState.top : m.id;
+};
+
+function detailHTML(m) {
+    const tags = TAG_RULES.filter(r => r.test(m)).slice(0, 6).map(r => `<span class="dt-tag ${r.cls}">${r.label}</span>`).join('');
+    const tops = hasTop(m) ? `
+    <div class="dt-block">
+      <h4>Pilih topping</h4>
+      <div class="dt-tops">${Object.entries(TOPPINGS).map(([k, v]) => `<button type="button" class="dt-top${k === detailState.top ? ' on' : ''}" data-dt-top="${k}">${v.label}${v.add ? '<small>+' + (v.add / 1000) + 'rb</small>' : '<small>termasuk</small>'}</button>`).join('')}</div>
+      <p class="dt-note">*tergantung ketersediaan</p>
+    </div>` : '';
+    return `
+    <h2 id="dt-name">${m.name}</h2>
+    <div class="dt-price"><strong id="dt-unit">${rp(m.price)}</strong>${hasTop(m) ? '<small>dengan topping ayam</small>' : ''}</div>
+    <div class="dt-tags">${tags}</div>
+    <p class="dt-desc">${m.detail || m.desc}</p>
+    ${tops}
+    <div class="dt-incart" id="dt-incart"></div>`;
+}
+
+function refreshDetail(animate = true) {
+    const unit = unitPrice(detailKey());
+    const total = unit * detailState.qty;
+    const unitEl = $('#dt-unit');
+    const inCart = qtyOf(detailState.id);
+    detailQty.textContent = detailState.qty;
+    $('#dt-dec').disabled = detailState.qty <= 1;
+    $('#dt-inc').disabled = detailState.qty >= 20;
+    if (animate) {
+        tweenText(detailSum, total, rp2);
+        tweenText(unitEl, unit, rp);
+    } else {
+        detailSum._v = total;
+        unitEl._v = unit;
+        detailSum.textContent = rp2(total);
+        unitEl.textContent = rp(unit);
+    }
+
+    $('#dt-incart').textContent = inCart ? `Sudah ada ${inCart} porsi di pesananmu` : '';
+}
+
+function openDetail(id, opener) {
+    const m = MENU.find(x => x.id === id);
+    if (!m || detailState.open) {
+        return;
+    }
+
+    clearTimeout(detailState.closeT);
+    Object.assign(detailState, { id, top: DEFAULT_TOP, qty: 1, opener, open: true });
+    detailHero.style.setProperty('--c1', CAT_TINT[m.cat][0]);
+    detailHero.style.setProperty('--c2', CAT_TINT[m.cat][1]);
+    detailStage.innerHTML = imgTag(m.img, m.name, 'dt-img') + `<span class="dt-cat">${CAT_LABEL[m.cat]}</span>`;
+    detailScroll.innerHTML = detailHTML(m);
+    detailScroll.scrollTop = 0;
+    detailAdd.classList.remove('done');
+    $('#dt-add-label').textContent = 'Tambah';
+    refreshDetail(false);
+    document.documentElement.classList.add('dt-lock');
+    history.pushState({ p: 'detail' }, '');
+    detailEl.hidden = false;
+    void detailEl.offsetWidth;
+    detailEl.classList.add('open');
+    $('#dt-close').focus({ preventScroll: true });
+}
+
+function closeDetail(fromPop) {
+    if (!detailState.open) {
+        return;
+    }
+
+    if (!fromPop && history.state && history.state.p === 'detail') {
+        history.back();
+        return;
+    }
+
+    detailState.open = false;
+    detailSheet.style.transform = '';
+    detailBackdrop.style.opacity = '';
+    detailEl.classList.remove('open');
+    document.documentElement.classList.remove('dt-lock');
+    detailState.closeT = setTimeout(() => {
+        detailEl.hidden = true;
+    }, 500);
+
+    const opener = detailState.opener;
+    if (opener && document.contains(opener)) {
+        opener.focus({ preventScroll: true });
+    }
+}
+
+function addFromDetail() {
+    if (detailAdd.classList.contains('done')) {
+        return;
+    }
+
+    detailAdd.classList.add('done');
+    $('#dt-add-label').textContent = 'Ditambah ✓';
+    change(detailKey(), detailState.qty);
+    setTimeout(() => closeDetail(), 650);
+}
+
+document.addEventListener('click', e => {
+    const card = e.target.closest('[data-detail]');
+    if (card && !e.target.closest('button') && !detailState.open) {
+        openDetail(card.dataset.detail, card);
+    }
+});
+
+document.addEventListener('keydown', e => {
+    const card = e.target.closest && e.target.closest('[data-detail]');
+    if (card && e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openDetail(card.dataset.detail, card);
+        return;
+    }
+
+    if (!detailState.open) {
+        return;
+    }
+
+    if (e.key === 'Escape') {
+        closeDetail();
+        return;
+    }
+
+    if (e.key === 'Tab') {
+        const items = [...detailSheet.querySelectorAll('button:not(:disabled)')].filter(el => el.offsetParent !== null);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+});
+
+detailEl.addEventListener('click', e => {
+    if (e.target === detailBackdrop || e.target.closest('#dt-close')) {
+        closeDetail();
+        return;
+    }
+
+    const tp = e.target.closest('[data-dt-top]');
+    if (tp) {
+        detailState.top = tp.dataset.dtTop;
+        detailScroll.querySelectorAll('.dt-top').forEach(b => b.classList.toggle('on', b === tp));
+        refreshDetail();
+        return;
+    }
+
+    if (e.target.closest('#dt-inc')) {
+        detailState.qty = Math.min(20, detailState.qty + 1);
+        pop(detailQty);
+        refreshDetail();
+        return;
+    }
+
+    if (e.target.closest('#dt-dec')) {
+        detailState.qty = Math.max(1, detailState.qty - 1);
+        pop(detailQty);
+        refreshDetail();
+        return;
+    }
+
+    if (e.target.closest('#dt-add')) {
+        addFromDetail();
+    }
+});
+
+let sheetDrag = null;
+
+detailHero.addEventListener('pointerdown', e => {
+    if (isWide() || !detailState.open) {
+        return;
+    }
+
+    sheetDrag = { y: e.clientY, t: performance.now(), dy: 0 };
+    detailSheet.style.transition = 'none';
+    detailHero.setPointerCapture(e.pointerId);
+});
+
+detailHero.addEventListener('pointermove', e => {
+    if (sheetDrag) {
+        sheetDrag.dy = Math.max(0, e.clientY - sheetDrag.y);
+        detailSheet.style.transform = `translateY(${sheetDrag.dy}px)`;
+        detailBackdrop.style.opacity = 1 - Math.min(sheetDrag.dy / detailSheet.offsetHeight, 1) * 0.9;
+        return;
+    }
+
+    if (e.pointerType === 'mouse' && isWide()) {
+        const r = detailHero.getBoundingClientRect();
+        detailStage.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5) * -18 + 'px');
+        detailStage.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5) * -12 + 'px');
+    }
+});
+
+const endSheetDrag = () => {
+    if (!sheetDrag) {
+        return;
+    }
+
+    const { dy, t } = sheetDrag;
+    const speed = dy / Math.max(performance.now() - t, 1);
+    sheetDrag = null;
+    detailSheet.style.transition = '';
+    if (dy > 110 || speed > 0.7) {
+        closeDetail();
+    } else {
+        detailSheet.style.transform = '';
+        detailBackdrop.style.opacity = '';
+    }
+};
+
+detailHero.addEventListener('pointerup', endSheetDrag);
+detailHero.addEventListener('pointercancel', endSheetDrag);
+detailHero.addEventListener('pointerleave', () => {
+    detailStage.style.setProperty('--tx', '0px');
+    detailStage.style.setProperty('--ty', '0px');
 });
 
 const noteEl = $('#catatan');
