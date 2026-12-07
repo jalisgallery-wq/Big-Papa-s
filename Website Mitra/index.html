@@ -146,6 +146,31 @@
   </main>
 </div>
 
+<div class="dt" id="dt" hidden>
+  <div class="dt-backdrop" id="dt-backdrop"></div>
+  <section class="dt-sheet" id="dt-sheet" role="dialog" aria-modal="true" aria-labelledby="dt-name">
+    <div class="dt-hero" id="dt-hero">
+      <span class="dt-handle" aria-hidden="true"></span>
+      <div class="dt-stage" id="dt-stage"></div>
+    </div>
+    <button type="button" class="dt-close" id="dt-close" aria-label="Tutup">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+    <div class="dt-scroll" id="dt-scroll"></div>
+    <div class="dt-bar">
+      <div class="dt-step">
+        <button type="button" id="dt-dec" aria-label="Kurangi">&minus;</button>
+        <span id="dt-qty">1</span>
+        <button type="button" id="dt-inc" aria-label="Tambah">+</button>
+      </div>
+      <button type="button" class="dt-cta" id="dt-add">
+        <span id="dt-add-label">Tambah</span>
+        <strong id="dt-sum">Rp 0</strong>
+      </button>
+    </div>
+  </section>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
